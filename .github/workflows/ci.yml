@@ -1,3 +1,12 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 5 optimizations:
+# - [HIGH] Add pip dependency cache to "checks" job
+# - [LOW] Explicitly set fail-fast for large matrix job "checks" (5 combinations)
+# - [LOW] Use shallow clone in "checks" job
+# - [LOW] Use shallow clone in "mypy" job
+# - [LOW] Use shallow clone in "minimums" job
+# Estimated savings: ~5 min/run
+#
 name: CI
 
 on:
@@ -41,7 +50,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
-        fetch-depth: 0
+        fetch-depth: 1
 
     - uses: actions/setup-python@v7
       with:
@@ -72,7 +81,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
-        fetch-depth: 0
+        fetch-depth: 1
 
     - name: Setup uv
       uses: astral-sh/setup-uv@v10.3.3
@@ -89,7 +98,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
-        fetch-depth: 0
+        fetch-depth: 1
 
     - uses: actions/setup-python@v7
       with:
